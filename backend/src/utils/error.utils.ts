@@ -1,8 +1,8 @@
 import type {Request, Response, NextFunction} from 'express'
 
-export function asyncHandler(controller: (req: Request, res: Response, next: NextFunction) => Promise<void>) {
+export function asyncHandler<T = Record<string, unknown>>(controller: (req: Request<T>, res: Response, next: NextFunction) => Promise<void>) {
     
-    return function (req: Request, res: Response, next: NextFunction) { 
+    return function (req: Request<T>, res: Response, next: NextFunction) { 
         try {
             
             controller(req, res, next);
