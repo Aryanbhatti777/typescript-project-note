@@ -22,7 +22,12 @@ class NoteDao {
     async getAllNotes(): Promise<NoteDocument[]>{
         const notes = this.noteModel.find();
         return notes;
-    }
+  }
+  
+  async updateNote(id: String, note: Note): Promise<NoteDocument | null>{
+    const updatedNote = await this.noteModel.findByIdAndUpdate(id, note, { new: true });
+    return updatedNote;
+  }
 }
 
 const noteDaoInstance = new NoteDao(noteModel);
