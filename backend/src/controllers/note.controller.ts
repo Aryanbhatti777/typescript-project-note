@@ -49,3 +49,17 @@ export const updateNoteController = async (req: Request<{ id: string }, {}, Note
 
     sendResponse(res, 200, "Note updated successfully", updatedNote);
 };
+
+// delete note
+export const deleteNoteController = async (req: Request<{ id: string }, {}, {}>, res: Response) => {
+    const id = req.params.id;
+
+    const deletedNote = await noteDaoInstance.deleteNote(id);
+
+    if (!deletedNote) {
+        sendResponse(res, 404, "Note not found");
+        return;
+    }
+
+    sendResponse(res, 200, "Note deleted successfully", deletedNote);
+};

@@ -28,6 +28,11 @@ class NoteDao {
     const updatedNote = await this.noteModel.findByIdAndUpdate(id, note, { new: true });
     return updatedNote;
   }
+
+  async deleteNote(id: String): Promise<NoteDocument | null>{
+    const deletedNote = await this.noteModel.findByIdAndDelete(id);
+    return deletedNote;
+  }
 }
 
 const noteDaoInstance = new NoteDao(noteModel);
